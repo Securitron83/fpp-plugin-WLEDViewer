@@ -27,12 +27,11 @@ function fpppluginWLEDViewerUsable($host)
 
 function fpppluginWLEDViewerDiscover()
 {
-	global $settings;
 	$found = array();   // host => info
+	$ctx = stream_context_create(array('http' => array('timeout' => 5)));
 
-	// 1. Network outputs from Input/Output Setup > Channel Outputs.
-	$file = isset($settings['universeOutputs']) ? $settings['universeOutputs'] : '/home/fpp/media/config/co-universes.json';
-	$co = @json_decode(@file_get_contents($file), true);
+	// 1. Network outputs from Input/Output Setup > Channel Outputs (via FPP's API).
+	$co = @json_decode(@file_get_contents('http://localhost/api/channel/output/universeOutputs', false, $ctx), true);
 	if (is_array($co) && isset($co['channelOutputs'])) {
 		foreach ($co['channelOutputs'] as $out) {
 			if (!isset($out['universes']) || !is_array($out['universes'])) continue;
@@ -50,8 +49,7 @@ function fpppluginWLEDViewerDiscover()
 	}
 
 	// 2. Devices FPP's discovery has seen (FPP, Falcon, WLED, ...); keep the WLED ones.
-	$ctx = stream_context_create(array('http' => array('timeout' => 3)));
-	$ms = @json_decode(@file_get_contents('http://127.0.0.1:32322/fppd/multiSyncSystems', false, $ctx), true);
+	$ms = @json_decode(@file_get_contents('http://localhost/api/fppd/multiSyncSystems', false, $ctx), true);
 	if (is_array($ms) && isset($ms['systems'])) {
 		foreach ($ms['systems'] as $s) {
 			$a = isset($s['address']) ? $s['address'] : '';

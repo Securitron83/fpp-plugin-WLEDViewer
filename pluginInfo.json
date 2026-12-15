@@ -8,6 +8,7 @@
 	"bugURL": "https://github.com/Securitron83/fpp-plugin-WLEDViewer/issues",
 	"iconURL": "https://raw.githubusercontent.com/Securitron83/fpp-plugin-WLEDViewer/main/icon.png",
 	"allowUpdates": 1,
+	"releaseNotesStyle": "gitHistory",
 	"privacy": {
 		"summary": "Runs on this device only. Adds the WLED addresses you enter to FPP's proxy list.",
 		"sends": [],
@@ -15,10 +16,13 @@
 		"sensors": [],
 		"remoteAccess": "none",
 		"systemChanges": [
-			"Adds entries to FPP's proxy list (Status/Control > Proxy Settings)"
+			{
+				"kind": "core-settings",
+				"what": "Adds the WLED addresses you choose to FPP's proxy list (Status/Control > Proxy Settings)"
+			}
 		],
 		"closedCode": false,
-		"other": "none"
+		"other": "Anyone who can open this FPP's web interface can view and control the WLED devices you add, through FPP's proxy. The device search contacts the IP addresses in your Channel Outputs on your local network."
 	},
 	"versions": [
 		{
