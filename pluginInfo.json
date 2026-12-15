@@ -6,6 +6,7 @@
 	"homeURL": "https://github.com/Securitron83/fpp-plugin-WLEDViewer",
 	"srcURL": "https://github.com/Securitron83/fpp-plugin-WLEDViewer.git",
 	"bugURL": "https://github.com/Securitron83/fpp-plugin-WLEDViewer/issues",
+	"iconURL": "https://raw.githubusercontent.com/Securitron83/fpp-plugin-WLEDViewer/main/icon.png",
 	"allowUpdates": 1,
 	"privacy": {
 		"summary": "Runs on this device only. Adds the WLED addresses you enter to FPP's proxy list.",
